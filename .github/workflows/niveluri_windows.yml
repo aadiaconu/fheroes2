@@ -5,7 +5,7 @@ on:
     branches: [ niveluri ]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   windows:
@@ -49,3 +49,11 @@ jobs:
         name: fheroes2-niveluri-windows-x64
         path: package
         if-no-files-found: error
+    # A draft release is visible only to the owner of the repository.
+    - name: Attach the package to a draft release
+      run: |
+        ( cd package && 7z.exe a -tzip ../fheroes2-niveluri-windows-x64.zip fheroes2-niveluri )
+        gh release create "niveluri-build-$GITHUB_RUN_NUMBER" fheroes2-niveluri-windows-x64.zip --draft --target "$GITHUB_SHA" \
+            --title "fheroes2 Niveluri, build $GITHUB_RUN_NUMBER" --notes "Portable Windows x64 build. The original game files are not included."
+      env:
+        GH_TOKEN: ${{ github.token }}
