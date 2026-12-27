@@ -47,6 +47,7 @@ namespace fheroes2
         SELECT_SCENARIO_FIVE_HUMAN_PLAYERS,
         SELECT_SCENARIO_SIX_HUMAN_PLAYERS,
         START_GAME,
+        START_NEXT_LEVEL,
         START_BATTLE_ONLY_MODE,
         SAVE_GAME,
         END_TURN,

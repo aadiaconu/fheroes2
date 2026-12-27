@@ -23,6 +23,7 @@
 
 #pragma once
 
+#include <array>
 #include <cassert> // IWYU pragma: keep
 #include <cmath>
 #include <cstddef>
@@ -46,6 +47,7 @@
 #include "route.h"
 #include "skill.h"
 #include "spell.h"
+#include "spell_book.h"
 #include "visit.h"
 
 class IStreamBase;
@@ -313,6 +315,25 @@ public:
     Castle * inCastleMutable() const;
 
     void LoadFromMP2( const int32_t mapIndex, const PlayerColor colorType, const int raceType, const bool isInJail, const std::vector<uint8_t> & data );
+
+    // Everything that a hero takes to the next level.
+    struct CarryOver
+    {
+        int32_t id{ UNKNOWN };
+        int32_t portrait{ UNKNOWN };
+        int32_t race{ Race::NONE };
+        std::string name;
+        std::array<int32_t, 4> primarySkills{ 0 };
+        uint32_t experience{ 0 };
+        Skill::SecSkills secondarySkills;
+        SpellBook spellBook;
+        BagArtifacts artifacts;
+        std::vector<Troop> troops;
+    };
+
+    // Only the given percentage of every troop is taken, but at least one creature of each.
+    CarryOver getCarryOver( const uint32_t troopPercentage ) const;
+    void applyCarryOver( const CarryOver & carryOver );
 
     void applyHeroMetadata( const Maps::Map_Format::HeroMetadata & heroMetadata, const bool isInJail, const bool isEditor );
     // Updates data in heroMetadata and returns true if it has changes.

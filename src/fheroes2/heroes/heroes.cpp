@@ -594,6 +594,64 @@ void Heroes::LoadFromMP2( const int32_t mapIndex, const PlayerColor colorType, c
     DEBUG_LOG( DBG_GAME, DBG_INFO, _name << ", color: " << Color::String( GetColor() ) << ", race: " << Race::String( _race ) )
 }
 
+Heroes::CarryOver Heroes::getCarryOver( const uint32_t troopPercentage ) const
+{
+    CarryOver result;
+
+    result.id = _id;
+    result.portrait = _portrait;
+    result.race = _race;
+    result.name = _name;
+    result.primarySkills = { attack, defense, power, knowledge };
+    result.experience = _experience;
+    result.secondarySkills = _secondarySkills;
+    result.spellBook = _spellBook;
+    result.artifacts = _bagArtifacts;
+
+    for ( size_t i = 0; i < _army.Size(); ++i ) {
+        const Troop * troop = _army.GetTroop( i );
+        assert( troop != nullptr );
+
+        if ( troop->isValid() ) {
+            result.troops.emplace_back( Monster( troop->GetID() ), std::max( troop->GetCount() * troopPercentage / 100, 1U ) );
+        }
+    }
+
+    return result;
+}
+
+void Heroes::applyCarryOver( const CarryOver & carryOver )
+{
+    SetModes( CUSTOM );
+
+    _portrait = carryOver.portrait;
+    _race = carryOver.race;
+    _name = carryOver.name;
+
+    attack = carryOver.primarySkills[0];
+    defense = carryOver.primarySkills[1];
+    power = carryOver.primarySkills[2];
+    knowledge = carryOver.primarySkills[3];
+
+    _experience = carryOver.experience;
+    _secondarySkills = carryOver.secondarySkills;
+    _spellBook = carryOver.spellBook;
+    _bagArtifacts = carryOver.artifacts;
+
+    // If the hero has no troops left, the default army of this map is kept.
+    if ( !carryOver.troops.empty() ) {
+        _army.Clean();
+
+        for ( size_t i = 0; i < carryOver.troops.size() && i < _army.Size(); ++i ) {
+            _army.GetTroop( i )->Set( carryOver.troops[i] );
+        }
+    }
+
+    // These depend on the skills, artifacts and army set above.
+    _spellPoints = GetMaxSpellPoints();
+    _movePoints = GetMaxMovePoints();
+}
+
 void Heroes::applyHeroMetadata( const Maps::Map_Format::HeroMetadata & heroMetadata, const bool isInJail, const bool isEditor )
 {
     modes = 0;

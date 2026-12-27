@@ -123,7 +123,7 @@ namespace Logging
 #elif defined( _WIN32 )
         const std::scoped_lock<std::mutex> lock( logMutex );
 
-        const std::string configDir = System::GetConfigDirectory( "fheroes2" );
+        const std::string configDir = System::GetConfigDirectory( System::userDirectoryName );
 
         System::MakeDirectory( configDir );
 

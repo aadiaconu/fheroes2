@@ -42,6 +42,7 @@
 #include "game_io.h"
 #include "game_video.h"
 #include "game_video_type.h"
+#include "game_levels.h"
 #include "heroes.h"
 #include "highscores.h"
 #include "kingdom.h"
@@ -550,6 +551,10 @@ fheroes2::GameMode GameOver::Result::checkGameOver()
 
                 if ( conf.isCampaignGameType() ) {
                     return fheroes2::GameMode::COMPLETE_CAMPAIGN_SCENARIO;
+                }
+
+                if ( Game::prepareNextLevel( kingdom ) ) {
+                    return fheroes2::GameMode::START_NEXT_LEVEL;
                 }
 
                 AudioManager::ResetAudio();

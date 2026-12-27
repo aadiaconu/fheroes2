@@ -141,6 +141,7 @@
     <ClCompile Include="src\fheroes2\game\game_mainmenu.cpp" />
     <ClCompile Include="src\fheroes2\game\game_mainmenu_ui.cpp" />
     <ClCompile Include="src\fheroes2\game\game_newgame.cpp" />
+    <ClCompile Include="src\fheroes2\game\game_levels.cpp" />
     <ClCompile Include="src\fheroes2\game\game_over.cpp" />
     <ClCompile Include="src\fheroes2\game\game_scenarioinfo.cpp" />
     <ClCompile Include="src\fheroes2\game\game_startgame.cpp" />
@@ -356,6 +357,7 @@
     <ClInclude Include="src\fheroes2\game\game_language.h" />
     <ClInclude Include="src\fheroes2\game\game_mainmenu_ui.h" />
     <ClInclude Include="src\fheroes2\game\game_mode.h" />
+    <ClInclude Include="src\fheroes2\game\game_levels.h" />
     <ClInclude Include="src\fheroes2\game\game_over.h" />
     <ClInclude Include="src\fheroes2\game\game_static.h" />
     <ClInclude Include="src\fheroes2\game\game_string.h" />

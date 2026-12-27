@@ -87,7 +87,7 @@ namespace
 {
     std::string GetCaption()
     {
-        return std::string( "fheroes2 engine, version: " + Settings::GetVersion() );
+        return std::string( "fheroes2 Niveluri, version: " + Settings::GetVersion() );
     }
 
     void ReadConfigs()
@@ -110,14 +110,14 @@ namespace
 
     void InitConfigDir()
     {
-        const std::string configDir = System::GetConfigDirectory( "fheroes2" );
+        const std::string configDir = System::GetConfigDirectory( System::userDirectoryName );
 
         System::MakeDirectory( configDir );
     }
 
     void InitDataDir()
     {
-        const std::string dataDir = System::GetDataDirectory( "fheroes2" );
+        const std::string dataDir = System::GetDataDirectory( System::userDirectoryName );
 
         if ( dataDir.empty() ) {
             return;

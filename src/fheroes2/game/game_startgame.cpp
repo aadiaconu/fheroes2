@@ -49,6 +49,7 @@
 #include "game_hotkeys.h"
 #include "game_interface.h" // IWYU pragma: associated
 #include "game_io.h"
+#include "game_levels.h"
 #include "game_mode.h"
 #include "game_over.h"
 #include "heroes.h"
@@ -1020,7 +1021,8 @@ fheroes2::GameMode Interface::AdventureMap::HumanTurn( const bool isLoadedFromSa
         redraw( REDRAW_STATUS );
         fheroes2::Display::instance().render();
 
-        if ( conf.isAutoSaveAtBeginningOfTurnEnabled() ) {
+        // The hero brought from the previous level exists only in this game, so save it right away whatever the settings are.
+        if ( Game::isFirstTurnOfNextLevel() || conf.isAutoSaveAtBeginningOfTurnEnabled() ) {
             Game::AutoSave();
         }
     }

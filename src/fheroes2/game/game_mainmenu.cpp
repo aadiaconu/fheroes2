@@ -44,6 +44,7 @@
 #include "game_delays.h"
 #include "game_hotkeys.h"
 #include "game_interface.h"
+#include "game_levels.h"
 #include "game_mainmenu_ui.h"
 #include "game_mode.h"
 #include "icn.h"
@@ -168,6 +169,9 @@ void Game::mainGameLoop( bool isFirstGameRun, bool isProbablyDemoVersion )
         }
         case fheroes2::GameMode::START_GAME:
             result = Game::StartGame();
+            break;
+        case fheroes2::GameMode::START_NEXT_LEVEL:
+            result = Game::startNextLevel();
             break;
         case fheroes2::GameMode::SELECT_CAMPAIGN_SCENARIO:
             result = Game::SelectCampaignScenario( fheroes2::GameMode::MAIN_MENU, false );

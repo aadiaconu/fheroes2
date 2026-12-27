@@ -11486,3 +11486,16 @@ msgstr ""
 
 msgid "An unknown force is being resurrected..."
 msgstr ""
+
+msgid "Next level"
+msgstr "Nivelul următor"
+
+msgid "You have no hero left, so you start the next level with a new one."
+msgstr "Nu mai ai niciun erou, așa că începi nivelul următor cu unul nou."
+
+msgid ""
+"%{name} goes to the next level with all skills, spells and artifacts, and "
+"with half of the army."
+msgstr ""
+"%{name} trece la nivelul următor cu toate abilitățile, vrăjile și "
+"artefactele și cu jumătate din armată."

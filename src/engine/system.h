@@ -51,6 +51,9 @@ namespace System
 
     // Returns the path to the app settings directory (usually some user-specific directory). An empty string can be returned,
     // which should be considered as the current directory.
+    // This modified build must never share its settings, saves and maps with the original game, so it uses its own user directory.
+    constexpr std::string_view userDirectoryName{ "fheroes2-niveluri" };
+
     std::string GetConfigDirectory( const std::string_view appName );
 
     // Returns the path to the app data directory (usually some user-specific directory). An empty string can be returned,
