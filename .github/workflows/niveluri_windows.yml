@@ -1,0 +1,51 @@
+name: Niveluri for Windows
+
+on:
+  push:
+    branches: [ niveluri ]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows x64
+    runs-on: windows-2022
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+    - uses: actions/checkout@v6
+    - name: Install dependencies
+      run: |
+        script/windows/install_packages.bat
+    - name: Install MSYS2 tools
+      run: |
+        C:\msys64\usr\bin\pacman.exe -S --noconfirm --noprogressbar gettext-devel make
+      shell: cmd
+    - uses: microsoft/setup-msbuild@v2
+    - name: Build
+      run: |
+        MSBuild.exe fheroes2-vs2019.vcxproj /property:Platform=x64 /property:Configuration=Release-SDL2
+    - name: Generate translations
+      run: |
+        set PATH=C:\msys64\usr\bin;%PATH%
+        C:\msys64\usr\bin\make.exe -C files/lang -j 2
+      shell: cmd
+    # There is no installer on purpose: it would share its identifier with the original game and could replace it.
+    - name: Collect the portable game
+      run: |
+        out=package/fheroes2-niveluri
+        mkdir -p "$out/files/data" "$out/files/lang" "$out/maps"
+        cp build/x64/Release-SDL2/fheroes2.exe "$out/fheroes2-niveluri.exe"
+        cp build/x64/Release-SDL2/*.dll LICENSE changelog.txt docs/README.txt "$out"
+        cp files/data/*.h2d "$out/files/data"
+        cp files/lang/*.mo "$out/files/lang"
+        cp -r files/timidity "$out/files"
+        cp maps/*.fh2m "$out/maps"
+    - uses: actions/upload-artifact@v6
+      with:
+        name: fheroes2-niveluri-windows-x64
+        path: package
+        if-no-files-found: error
