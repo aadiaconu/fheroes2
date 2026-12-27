@@ -23,7 +23,7 @@
 set DST_DIR=%~dp0\..\..\VisualStudio\packages
 
 set PKG_FILE=windows.zip
-set PKG_FILE_SHA256=A52CA78EA56C8DA415CDAE5311B45B96967C968D944EB85835262237C476380B
+set PKG_FILE_SHA256=275B5E751F6D824609913D004F211BEF511CAA5CB98E63082C6AF79BA40EB6C9
 set PKG_URL=https://github.com/fheroes2/fheroes2-prebuilt-deps/releases/download/windows-deps/%PKG_FILE%
 set PKG_TLS=[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
