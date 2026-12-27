@@ -33,6 +33,7 @@
 #include <memory>
 #include <set>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "army.h"
@@ -334,6 +335,13 @@ public:
     // Only the given percentage of every troop is taken, but at least one creature of each.
     CarryOver getCarryOver( const uint32_t troopPercentage ) const;
     void applyCarryOver( const CarryOver & carryOver );
+
+    // Exchanges only the names and the portraits.
+    void swapAppearance( Heroes & other )
+    {
+        std::swap( _portrait, other._portrait );
+        std::swap( _name, other._name );
+    }
 
     void applyHeroMetadata( const Maps::Map_Format::HeroMetadata & heroMetadata, const bool isInJail, const bool isEditor );
     // Updates data in heroMetadata and returns true if it has changes.

@@ -125,6 +125,10 @@ namespace
 
             hero = sameHero;
         }
+        else if ( sameHero != nullptr && sameHero != hero ) {
+            // This hero already belongs to somebody else on this map. Let that one look like the hero who is being replaced.
+            hero->swapAppearance( *sameHero );
+        }
 
         hero->applyCarryOver( carryOver );
 

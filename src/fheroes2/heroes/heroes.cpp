@@ -598,7 +598,8 @@ Heroes::CarryOver Heroes::getCarryOver( const uint32_t troopPercentage ) const
 {
     CarryOver result;
 
-    result.id = _id;
+    // On some levels the hero has to replace another one and only looks like the original hero, so the portrait is what identifies them.
+    result.id = isValidId( _portrait ) ? _portrait : _id;
     result.portrait = _portrait;
     result.race = _race;
     result.name = _name;
