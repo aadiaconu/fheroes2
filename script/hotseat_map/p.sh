@@ -1,0 +1,2 @@
+cd /home/user/run/s$1; cp ${3:-maps/Sase_Coroane.fh2m} /dev/null; export SDL_VIDEODRIVER=dummy SDL_RENDER_DRIVER=software SDL_AUDIODRIVER=dummy HOME=$PWD/home FHEROES2_DATA=$PWD
+LD_PRELOAD=../fast.so MAPTOOL=play ARG=$2 timeout -s KILL 50 ../fha > p.txt 2>p.err; echo "## $1 rc $?"; grep -E "^day|^  [A-Z]" p.txt | sed "s: funds.*gold\: \([0-9]*\), income.*gold\: \([0-9]*\).*: gold \1 income \2:" | cut -c1-150 | tail -28; grep -i assert p.err

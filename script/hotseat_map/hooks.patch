@@ -1,0 +1,51 @@
+diff --git a/src/fheroes2/game/fheroes2.cpp b/src/fheroes2/game/fheroes2.cpp
+index 069afede0..ded1fc750 100644
+--- a/src/fheroes2/game/fheroes2.cpp
++++ b/src/fheroes2/game/fheroes2.cpp
+@@ -283,6 +283,9 @@ namespace
+     }
+ }
+ 
++int mapToolList();
++int mapToolRun( const char * mode );
++
+ int main( int argc, char ** argv )
+ {
+ // SDL2main.lib converts argv to UTF-8, but this application expects ANSI, use the original argv
+@@ -365,6 +368,10 @@ int main( int argc, char ** argv )
+         // Initialize game data.
+         Game::Init();
+ 
++        if ( const char * mt = getenv( "MAPTOOL" ) ) {
++            return std::string( mt ) == "list" ? mapToolList() : mapToolRun( mt );
++        }
++
+         if ( conf.isShowIntro() ) {
+             fheroes2::showTeamInfo();
+             for ( const char * logo : { "NWCLOGO.SMK", "CYLOGO.SMK", "H2XINTRO.SMK" } ) {
+diff --git a/src/fheroes2/game/game_over.cpp b/src/fheroes2/game/game_over.cpp
+index 33644ff96..c99805be9 100644
+--- a/src/fheroes2/game/game_over.cpp
++++ b/src/fheroes2/game/game_over.cpp
+@@ -480,6 +480,8 @@ void GameOver::Result::Reset()
+ 
+ fheroes2::GameMode GameOver::Result::checkGameOver()
+ {
++    if ( getenv( "MAPTOOL" ) ) { return fheroes2::GameMode::CANCEL; }
++
+     const PlayerColorsSet humanColors = Players::HumanColors();
+     const bool isSinglePlayer = ( Color::Count( humanColors ) == 1 );
+ 
+diff --git a/src/fheroes2/gui/interface_status.cpp b/src/fheroes2/gui/interface_status.cpp
+index baeb95705..b9ac8437a 100644
+--- a/src/fheroes2/gui/interface_status.cpp
++++ b/src/fheroes2/gui/interface_status.cpp
+@@ -169,7 +169,7 @@ void Interface::StatusPanel::_redraw() const
+             break;
+         case StatusType::STATUS_UNKNOWN:
+         case StatusType::STATUS_AITURN:
+-            assert( 0 ); // we shouldn't even reach this code
++            return; // we shouldn't even reach this code
+             break;
+         default:
+             break;
